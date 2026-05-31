@@ -1,0 +1,26 @@
+@use "sass:map";
+
+// SCSS map med färgtema
+$colors: (
+  "bg":      #f5f6f8,
+  "surface": #ffffff,
+  "border":  #dde2e9,
+  "text":    #1a2230,
+  "muted":   #5d6b7d,
+  "accent":  #ff4d2e,
+  "accent-2":#ffb800,
+);
+
+@function color($name) {
+  @return map.get($colors, $name);
+}
+
+$drivetrain-colors: (
+  "RWD": #ff4d2e,
+  "AWD": #2e9bff,
+  "FWD": #2ec47d,
+);
+
+$radius: 14px;
+$font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
+$font-body: "Outfit", system-ui, sans-serif;

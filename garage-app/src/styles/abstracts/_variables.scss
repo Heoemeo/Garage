@@ -1,0 +1,29 @@
+// === Designtokens ===
+@use "sass:map";
+
+// SCSS map med färgtema (VG-krav: scss:map)
+$colors: (
+  "bg":      #0a0e14,
+  "surface": #131a24,
+  "border":  #1f2a38,
+  "text":    #e6edf3,
+  "muted":   #7d8da1,
+  "accent":  #ff4d2e,
+  "accent-2":#ffb800,
+);
+
+// Hjälpfunktion för att läsa ur färgmappen
+@function color($name) {
+  @return map.get($colors, $name);
+}
+
+// Map för drivlina-färger (används i @each-loop)
+$drivetrain-colors: (
+  "RWD": #ff4d2e,
+  "AWD": #2e9bff,
+  "FWD": #2ec47d,
+);
+
+$radius: 14px;
+$font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
+$font-body: "Outfit", system-ui, sans-serif;

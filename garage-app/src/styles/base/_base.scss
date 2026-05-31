@@ -1,0 +1,14 @@
+@use "../abstracts/variables" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300;400;500;600;700&display=swap");
+
+body {
+  background: color("bg");
+  color: color("text");
+  font-family: $font-body;
+  // Atmosfärisk bakgrund med radiella gradienter
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 77, 46, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255, 184, 0, 0.06), transparent 40%);
+  min-height: 100vh;
+}

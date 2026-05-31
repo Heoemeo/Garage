@@ -1,0 +1,30 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.btn {
+  @include button-reset;
+  @include flex($gap: 0.5rem);
+  display: inline-flex;
+  padding: 0.7rem 1.4rem;
+  border-radius: $radius;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &--primary {
+    background: color("accent");
+    color: #fff;
+    &:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  }
+
+  &--ghost {
+    border: 1px solid color("border");
+    color: color("text");
+    &:hover { border-color: color("accent"); }
+  }
+
+  &--danger {
+    background: rgba(255, 77, 46, 0.12);
+    color: color("accent");
+    &:hover { background: rgba(255, 77, 46, 0.25); }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="#ffffff">
+  <!-- Tak -->
+  <path d="M280 20 L560 195 L528 246 L280 89 L32 246 L0 195 Z"/>
+  <!-- Husstomme med garageöppning (urklipp via evenodd) -->
+  <path fill-rule="evenodd" d="M66 244 L280 110 L494 244 L494 540 L66 540 Z M128 272 L128 540 L432 540 L432 272 Z"/>
+  <!-- Garageportens lameller -->
+  <rect x="146" y="292" width="268" height="52"/>
+  <rect x="146" y="368" width="268" height="52"/>
+  <rect x="146" y="444" width="268" height="52"/>
+  <rect x="146" y="520" width="268" height="20"/>
+</svg>

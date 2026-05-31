@@ -1,0 +1,45 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+.navbar {
+  @include flex(space-between, center);
+  padding: 1.25rem 2.5rem;
+  border-bottom: 1px solid color("border");
+  position: sticky;
+  top: 0;
+  background: rgba(10, 14, 20, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+
+  &__logo {
+    @extend %section-title;
+    font-size: 1.5rem;
+    color: color("text");
+
+    span { color: color("accent"); }
+  }
+
+  &__links {
+    @include flex($gap: 0.5rem);
+
+    @include respond("mobile") {
+      gap: 0.25rem;
+    }
+  }
+
+  &__link {
+    padding: 0.5rem 1rem;
+    border-radius: $radius;
+    color: color("muted");
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover { color: color("text"); }
+
+    &.active {
+      color: color("text");
+      background: color("surface");
+    }
+  }
+}

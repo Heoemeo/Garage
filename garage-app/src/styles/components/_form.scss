@@ -1,0 +1,43 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.form {
+  @include flex(flex-start, stretch, column, 1rem);
+  max-width: 520px;
+
+  &__group {
+    @include flex(flex-start, stretch, column, 0.4rem);
+  }
+
+  &__label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: color("muted");
+  }
+
+  &__input,
+  &__select {
+    padding: 0.8rem 1rem;
+    background: color("bg");
+    border: 1px solid color("border");
+    border-radius: $radius;
+    color: color("text");
+    font-family: inherit;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      border-color: color("accent");
+    }
+  }
+
+  &__preview {
+    @include card-surface;
+    @include flex;
+    height: 200px;
+    overflow: hidden;
+
+    img { height: 100%; width: 100%; object-fit: cover; }
+  }
+}

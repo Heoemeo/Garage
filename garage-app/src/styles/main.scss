@@ -1,0 +1,18 @@
+// Huvudfil som samlar alla partials (filer som börjar med _).
+// Tydlig struktur: abstracts -> base -> components -> pages
+
+// Abstracts (variabler, maps, mixins) — laddas via @use i varje partial,
+// men vi forwardar dem inte här eftersom varje fil importerar det den behöver.
+
+// Base
+@use "base/reset";
+@use "base/base";
+
+// Components
+@use "components/navbar";
+@use "components/card";
+@use "components/button";
+@use "components/form";
+
+// Pages
+@use "pages/pages";

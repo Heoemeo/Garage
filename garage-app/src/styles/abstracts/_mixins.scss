@@ -1,0 +1,36 @@
+// === Mixins (VG-krav: minst 3 mixins) ===
+@use "variables" as *;
+
+// 1. Flexbox-hjälpare
+@mixin flex($justify: center, $align: center, $direction: row, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+  gap: $gap;
+}
+
+// 2. Responsiv breakpoint
+@mixin respond($breakpoint) {
+  @if $breakpoint == "tablet" {
+    @media (max-width: 900px) { @content; }
+  } @else if $breakpoint == "mobile" {
+    @media (max-width: 560px) { @content; }
+  }
+}
+
+// 3. Kort-yta med glas-effekt
+@mixin card-surface {
+  background: color("surface");
+  border: 1px solid color("border");
+  border-radius: $radius;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+// 4. Knappåterställning
+@mixin button-reset {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}

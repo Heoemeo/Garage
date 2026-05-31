@@ -1,0 +1,82 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+@use "sass:map";
+
+.car-card {
+  @include card-surface;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: color("accent");
+  }
+
+  &__image {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    background: color("bg");
+  }
+
+  &__placeholder {
+    @include flex;
+    height: 180px;
+    background: linear-gradient(135deg, color("surface"), color("bg"));
+    color: color("muted");
+    font-family: $font-display;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  &__body { padding: 1.25rem; }
+
+  &__title {
+    @extend %section-title;
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  &__meta {
+    @include flex(flex-start, center, row, 0.75rem);
+    color: color("muted");
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &__stats {
+    @include flex(space-between, center);
+    border-top: 1px solid color("border");
+    padding-top: 0.75rem;
+  }
+
+  &__stat-value {
+    font-family: $font-display;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: color("accent-2");
+  }
+
+  &__stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: color("muted");
+  }
+
+  // @each-loop (VG-krav): skapar en badge-klass per drivlina
+  @each $name, $col in $drivetrain-colors {
+    &__badge--#{$name} {
+      background: rgba($col, 0.15);
+      color: $col;
+      border: 1px solid rgba($col, 0.4);
+    }
+  }
+
+  &__badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+}

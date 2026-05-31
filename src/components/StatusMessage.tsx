@@ -1,0 +1,18 @@
+// StatusMessage
+
+interface StatusMessageProps {
+    type: 'loading' | 'error' | 'empty'
+    message: string
+}
+
+function StatusMessage({ type, message }: StatusMessageProps) {
+    const icons = { loading: '⏳', error: '⚠️', empty: '🅿️' }
+    return (
+        <div className="state">
+            <div style={{ fontSize: '3rem' }}>{icons[type]}</div>
+            <p>{message}</p>
+        </div>
+    )
+}
+
+export default StatusMessage

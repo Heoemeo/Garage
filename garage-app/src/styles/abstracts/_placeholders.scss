@@ -1,0 +1,9 @@
+// Placeholders för @extend (VG-krav). Importeras i komponenter/sidor.
+@use "variables" as *;
+
+%section-title {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
